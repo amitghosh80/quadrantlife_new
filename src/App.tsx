@@ -5,9 +5,10 @@ import EisenhowerMatrix from './components/EisenhowerMatrix';
 import { GoalManager } from './components/GoalManager';
 import { BalanceIndicator } from './components/BalanceIndicator';
 import { ResetPasswordModal } from './components/ResetPasswordModal';
-import { Target, LayoutGrid, TrendingUp } from 'lucide-react';
+import { DataBrowser } from './components/DataBrowser';
+import { Target, LayoutGrid, TrendingUp, Database } from 'lucide-react';
 
-type View = 'matrix' | 'goals' | 'balance';
+type View = 'matrix' | 'goals' | 'balance' | 'data';
 
 function App() {
   const { user, loading, isPasswordRecovery, setIsPasswordRecovery } = useAuth();
@@ -79,6 +80,18 @@ function App() {
               <TrendingUp className="w-5 h-5" aria-hidden="true" />
               <span className="hidden sm:inline">Balance</span>
             </button>
+            <button
+              onClick={() => setCurrentView('data')}
+              className={`flex items-center gap-2 px-3 sm:px-6 py-2.5 rounded-lg font-medium transition-all ${
+                currentView === 'data'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`}
+              aria-current={currentView === 'data' ? 'page' : undefined}
+            >
+              <Database className="w-5 h-5" aria-hidden="true" />
+              <span className="hidden sm:inline">Data</span>
+            </button>
           </nav>
         </div>
       </header>
@@ -90,10 +103,12 @@ function App() {
           <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <GoalManager />
           </section>
-        ) : (
+        ) : currentView === 'balance' ? (
           <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <BalanceIndicator />
           </section>
+        ) : (
+          <DataBrowser />
         )}
       </main>
     </div>
