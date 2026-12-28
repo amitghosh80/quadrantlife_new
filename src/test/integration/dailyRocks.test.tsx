@@ -12,6 +12,7 @@ vi.mock('../../lib/supabase', () => ({
     from: vi.fn(() => ({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn(),
     })),
   },
@@ -43,6 +44,7 @@ const q2Task = {
   due_date: null,
   created_at: '2026-09-20T00:00:00.000Z',
   updated_at: '2026-09-20T00:00:00.000Z',
+  archived_at: null,
 };
 
 describe('Big Rocks Daily Ritual', () => {
@@ -60,6 +62,7 @@ describe('Big Rocks Daily Ritual', () => {
     (mockSupabaseClient.from as ReturnType<typeof vi.fn>).mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn().mockResolvedValue({ data: [q2Task], error: null }),
     });
 

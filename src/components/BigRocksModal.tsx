@@ -36,6 +36,7 @@ export default function BigRocksModal({ isOpen, onClose, onComplete, onCreateTas
           .eq('completed', false)
           .eq('is_urgent', false)
           .eq('is_important', true)
+          .is('archived_at', null)
           .order('created_at', { ascending: false }),
         loadTodayRocks(),
       ]);

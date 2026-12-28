@@ -45,10 +45,12 @@ export function WeeklyPlanningModal({ isOpen, onClose, onComplete, onCreateTask,
           .from('tasks')
           .select('*')
           .eq('completed', false)
+          .is('archived_at', null)
           .order('created_at', { ascending: false }),
         supabase
           .from('tasks')
           .select('*')
+          .is('archived_at', null)
           .order('created_at', { ascending: false }),
         supabase
           .from('roles')

@@ -21,6 +21,7 @@ vi.mock('../../lib/supabase', () => ({
       update: vi.fn().mockReturnThis(),
       delete: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn(),
       single: vi.fn(),
@@ -59,6 +60,7 @@ describe('Goals and Roles Operations', () => {
     mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn().mockResolvedValue({ data: mockRoles, error: null }),
     });
 
@@ -77,6 +79,7 @@ describe('Goals and Roles Operations', () => {
     mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn().mockResolvedValue({ data: [], error: null }),
       insert: vi.fn().mockReturnThis(),
       maybeSingle: vi.fn().mockResolvedValue({
@@ -134,6 +137,7 @@ describe('Goals and Roles Operations', () => {
       return {
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
+        is: vi.fn().mockReturnThis(),
         order: vi.fn().mockResolvedValue({
           data: callCount === 1 ? mockRoles : mockGoals,
           error: null,
@@ -167,6 +171,7 @@ describe('Goals and Roles Operations', () => {
     mockSupabaseClient.from.mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      is: vi.fn().mockReturnThis(),
       order: vi.fn().mockResolvedValue({ data: [mockGoal], error: null }),
       update: vi.fn().mockReturnThis(),
     });

@@ -11,6 +11,7 @@ export async function loadTasksWithRelations(): Promise<TaskWithRelations[]> {
   const { data: tasks, error: tasksError } = await supabase
     .from('tasks')
     .select('*')
+    .is('archived_at', null)
     .order('created_at', { ascending: false });
 
   if (tasksError) throw tasksError;

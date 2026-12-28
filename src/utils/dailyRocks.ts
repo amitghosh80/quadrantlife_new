@@ -110,7 +110,8 @@ export async function loadTodayRocks(): Promise<TodayRock[]> {
     const { data: tasks, error: tasksError } = await supabase
       .from('tasks')
       .select('*')
-      .in('id', taskIds);
+      .in('id', taskIds)
+      .is('archived_at', null);
 
     if (tasksError) {
       console.error('Error loading rock tasks:', tasksError);

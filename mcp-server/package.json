@@ -1,0 +1,33 @@
+{
+  "name": "quadrantlife-mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server exposing QuadrantLife tasks, roles and goals to Claude, ChatGPT and Copilot.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "quadrantlife-mcp-server": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
+    "dev": "tsx src/index.ts",
+    "dev:http": "tsx src/http.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.3"
+  }
+}

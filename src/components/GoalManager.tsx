@@ -44,7 +44,8 @@ export function GoalManager() {
 
       const { data: tasksData } = await supabase
         .from('tasks')
-        .select('*');
+        .select('*')
+        .is('archived_at', null);
 
       const goalsWithCounts = (goalsData || []).map(goal => {
         const goalTaskIds = (taskGoalsData || [])
@@ -187,6 +188,7 @@ export function GoalManager() {
         .from('tasks')
         .select('*')
         .eq('completed', false)
+        .is('archived_at', null)
         .order('created_at', { ascending: false });
 
       if (tasksError) throw tasksError;

@@ -35,7 +35,7 @@ export function BalanceIndicator() {
       const [rolesRes, goalsRes, tasksRes, taskRolesRes, taskGoalsRes] = await Promise.all([
         supabase.from('roles').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
         supabase.from('goals').select('*').eq('is_active', true).order('created_at', { ascending: true }),
-        supabase.from('tasks').select('id, is_urgent, is_important, completed'),
+        supabase.from('tasks').select('id, is_urgent, is_important, completed').is('archived_at', null),
         supabase.from('task_roles').select('*'),
         supabase.from('task_goals').select('*'),
       ]);
