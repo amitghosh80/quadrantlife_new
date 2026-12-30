@@ -43,22 +43,26 @@ CREATE TABLE IF NOT EXISTS shopping_items (
 
 ALTER TABLE shopping_items ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can view own shopping items" ON shopping_items;
 CREATE POLICY "Users can view own shopping items"
   ON shopping_items FOR SELECT
   TO authenticated
   USING ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users can insert own shopping items" ON shopping_items;
 CREATE POLICY "Users can insert own shopping items"
   ON shopping_items FOR INSERT
   TO authenticated
   WITH CHECK ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users can update own shopping items" ON shopping_items;
 CREATE POLICY "Users can update own shopping items"
   ON shopping_items FOR UPDATE
   TO authenticated
   USING ((select auth.uid()) = user_id)
   WITH CHECK ((select auth.uid()) = user_id);
 
+DROP POLICY IF EXISTS "Users can delete own shopping items" ON shopping_items;
 CREATE POLICY "Users can delete own shopping items"
   ON shopping_items FOR DELETE
   TO authenticated
@@ -68,6 +72,7 @@ CREATE INDEX IF NOT EXISTS idx_shopping_items_user_id ON shopping_items(user_id)
 CREATE INDEX IF NOT EXISTS idx_shopping_items_open ON shopping_items(user_id) WHERE purchased = false AND archived_at IS NULL;
 CREATE INDEX IF NOT EXISTS idx_shopping_items_archived_at ON shopping_items(archived_at) WHERE archived_at IS NOT NULL;
 
+DROP TRIGGER IF EXISTS update_shopping_items_updated_at ON shopping_items;
 CREATE TRIGGER update_shopping_items_updated_at
   BEFORE UPDATE ON shopping_items
   FOR EACH ROW
