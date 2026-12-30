@@ -2,7 +2,8 @@
 
 An MCP server that exposes your QuadrantLife tasks, roles and goals to
 Claude, ChatGPT, Copilot or a remote agent like Muse, per
-`QuadrantLifeMCPSpec.md`. It implements all 11 tools and 3 prompts, plus two
+`QuadrantLifeMCPSpec.md`. It implements all 11 spec tools plus 5 shopping-list
+tools (16 total) and 3 prompts, plus two
 ways to run it:
 
 - **stdio** (`src/index.ts`) — rollout stage 1-2: runs locally on your own
@@ -39,11 +40,16 @@ Build it:
 npm run build
 ```
 
-Then apply the new migration (`supabase/migrations/20261226000000_add_mcp_archive_and_goal_fields.sql`)
-to your Supabase project — it adds `tasks.archived_at` and `goals.role_id` /
-`goals.target_date` / `goals.status`, needed by `archive_tasks`, `upsert_goal`
-and `list_goals`. Apply it the same way you apply the existing migrations in
-that folder (Supabase CLI `supabase db push`, or paste it into the SQL editor).
+Then apply the new migrations to your Supabase project — the same way you
+apply the existing migrations in that folder (Supabase CLI `supabase db push`,
+or paste them into the SQL editor):
+
+- `supabase/migrations/20261226000000_add_mcp_archive_and_goal_fields.sql` —
+  adds `tasks.archived_at` and `goals.role_id` / `goals.target_date` /
+  `goals.status`, needed by `archive_tasks`, `upsert_goal` and `list_goals`.
+- `supabase/migrations/20261229220000_create_shopping_items.sql` — creates
+  the `shopping_items` table backing the shopping-list tools below and the
+  app's Shopping tab.
 
 ## Connect it to a client
 
@@ -126,6 +132,13 @@ Matches the spec table: `get_overview`, `list_tasks`, `get_task`, `list_roles`,
 `upsert_role`, `upsert_goal` (writes); `archive_tasks` (destructive, but always
 soft — `archived_at` is set, never a hard delete; call it again with
 `restore: true` to undo).
+
+**Shopping list** (same patterns, over the `shopping_items` table): `list_shopping_items`
+(read); `create_shopping_items`, `update_shopping_items`, `complete_shopping_items`
+(mark purchased or not — writes); `archive_shopping_items` (destructive, but
+always soft, same `restore: true` undo as `archive_tasks`). Items have a
+`category` (`produce`, `dairy`, `meat`, `bakery`, `frozen`, `pantry`,
+`household`, `other`) plus optional `quantity`/`unit`/`notes`.
 
 Prompts: `brain_dump`, `daily_focus`, `weekly_review`.
 

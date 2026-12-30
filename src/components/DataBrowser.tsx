@@ -12,7 +12,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 
-type TableKey = 'tasks' | 'goals' | 'weekly_plans';
+type TableKey = 'tasks' | 'goals' | 'shopping_items' | 'weekly_plans';
 
 type TableRow = Record<string, unknown>;
 
@@ -42,6 +42,24 @@ const TABLES: { key: TableKey; label: string; description: string; preferredColu
       'title',
       'description',
       'is_active',
+      'created_at',
+      'updated_at',
+      'id',
+      'user_id',
+    ],
+  },
+  {
+    key: 'shopping_items',
+    label: 'Shopping List',
+    description: 'Items on your shopping list, purchased or not',
+    preferredColumns: [
+      'name',
+      'quantity',
+      'unit',
+      'category',
+      'notes',
+      'purchased',
+      'purchased_at',
       'created_at',
       'updated_at',
       'id',

@@ -79,3 +79,28 @@ export interface TaskWithRelations extends Task {
   roles?: Role[];
   goals?: Goal[];
 }
+
+export type ShoppingCategory =
+  | 'produce'
+  | 'dairy'
+  | 'meat'
+  | 'bakery'
+  | 'frozen'
+  | 'pantry'
+  | 'household'
+  | 'other';
+
+export interface ShoppingItem {
+  id: string;
+  user_id: string;
+  name: string;
+  quantity: number;
+  unit: string;
+  category: ShoppingCategory;
+  notes: string;
+  purchased: boolean;
+  purchased_at: string | null;
+  archived_at: string | null;
+  created_at: string;
+  updated_at: string;
+}

@@ -6,9 +6,10 @@ import { GoalManager } from './components/GoalManager';
 import { BalanceIndicator } from './components/BalanceIndicator';
 import { ResetPasswordModal } from './components/ResetPasswordModal';
 import { DataBrowser } from './components/DataBrowser';
-import { Target, LayoutGrid, TrendingUp, Database } from 'lucide-react';
+import { ShoppingList } from './components/ShoppingList';
+import { Target, LayoutGrid, TrendingUp, Database, ShoppingCart } from 'lucide-react';
 
-type View = 'matrix' | 'goals' | 'balance' | 'data';
+type View = 'matrix' | 'goals' | 'balance' | 'shopping' | 'data';
 
 function App() {
   const { user, loading, isPasswordRecovery, setIsPasswordRecovery } = useAuth();
@@ -81,6 +82,18 @@ function App() {
               <span className="hidden sm:inline">Balance</span>
             </button>
             <button
+              onClick={() => setCurrentView('shopping')}
+              className={`flex items-center gap-2 px-3 sm:px-6 py-2.5 rounded-lg font-medium transition-all ${
+                currentView === 'shopping'
+                  ? 'bg-blue-600 text-white shadow-sm'
+                  : 'text-gray-600 hover:bg-gray-100'
+              }`}
+              aria-current={currentView === 'shopping' ? 'page' : undefined}
+            >
+              <ShoppingCart className="w-5 h-5" aria-hidden="true" />
+              <span className="hidden sm:inline">Shopping</span>
+            </button>
+            <button
               onClick={() => setCurrentView('data')}
               className={`flex items-center gap-2 px-3 sm:px-6 py-2.5 rounded-lg font-medium transition-all ${
                 currentView === 'data'
@@ -106,6 +119,10 @@ function App() {
         ) : currentView === 'balance' ? (
           <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <BalanceIndicator />
+          </section>
+        ) : currentView === 'shopping' ? (
+          <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <ShoppingList />
           </section>
         ) : (
           <DataBrowser />
