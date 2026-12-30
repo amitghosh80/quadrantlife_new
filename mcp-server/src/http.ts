@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import express from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { createMcpExpressApp } from '@modelcontextprotocol/sdk/server/express.js';
@@ -30,13 +31,20 @@ async function main(): Promise<void> {
   const { port } = requireHttpEnv();
 
   const allowedHosts = process.env.MCP_ALLOWED_HOSTS?.split(',').map((h) => h.trim());
-  const app = createMcpExpressApp({ host: '0.0.0.0', allowedHosts });
 
-  app.use(rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }));
-
+  // /healthz must stay reachable regardless of Host header: Railway's internal
+  // healthcheck hits the server over a private address, which the MCP SDK's
+  // Host-validation middleware (scoped to the allowedHosts app below) would
+  // otherwise 403.
+  const app = express();
   app.get('/healthz', (_req, res) => res.status(200).send('ok'));
 
-  app.post('/mcp', requireBearerToken, async (req, res) => {
+  const mcpApp = createMcpExpressApp({ host: '0.0.0.0', allowedHosts });
+  app.use(mcpApp);
+
+  mcpApp.use(rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: true, legacyHeaders: false }));
+
+  mcpApp.post('/mcp', requireBearerToken, async (req, res) => {
     const server = buildServer();
     try {
       const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
@@ -60,8 +68,8 @@ async function main(): Promise<void> {
     }
   });
 
-  app.get('/mcp', requireBearerToken, methodNotAllowed);
-  app.delete('/mcp', requireBearerToken, methodNotAllowed);
+  mcpApp.get('/mcp', requireBearerToken, methodNotAllowed);
+  mcpApp.delete('/mcp', requireBearerToken, methodNotAllowed);
 
   app.listen(port, () => {
     console.error(`QuadrantLife MCP server listening on :${port} (Streamable HTTP, /mcp)`);
